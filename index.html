@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar Git dari Dasar — Panduan Pemula</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="#beranda" class="brand">
+        <span class="brand-badge">git</span>
+        <span>BelajarGit</span>
+      </a>
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-links">
+          <li><a href="#pengenalan">Pengenalan</a></li>
+          <li><a href="#konfigurasi">Konfigurasi</a></li>
+          <li><a href="#alur-kerja">Alur Kerja</a></li>
+          <li><a href="#perintah-dasar">Perintah Dasar</a></li>
+          <li><a href="#branching">Branching</a></li>
+          <li><a href="#remote">Remote</a></li>
+          <li><a href="#cheatsheet">Cheat Sheet</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="beranda" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="pill">Panduan Pemula</span>
+          <h1>Belajar Git dari Dasar</h1>
+          <p class="hero-subtitle">
+            Pahami cara melacak perubahan kode, bekerja dengan branch, hingga berkolaborasi
+            menggunakan Git secara bertahap dan mudah dipahami.
+          </p>
+          <div class="hero-actions">
+            <a href="#pengenalan" class="btn btn-primary">Mulai Belajar</a>
+            <a href="#cheatsheet" class="btn btn-secondary">Lihat Cheat Sheet</a>
+          </div>
+        </div>
+
+        <div class="terminal-window" aria-label="Contoh sesi terminal Git">
+          <div class="terminal-bar">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="terminal-title">bash — proyek-pertama</span>
+          </div>
+          <pre class="terminal-body"><code><span class="prompt">$</span> git init
+<span class="muted">Initialized empty Git repository in /proyek-pertama/.git/</span>
+
+<span class="prompt">$</span> git add index.html style.css
+<span class="prompt">$</span> git commit -m "feat: buat halaman belajar git"
+<span class="success">[main (root-commit) a1b2c3d] feat: buat halaman belajar git</span>
+<span class="muted"> 2 files changed, 120 insertions(+)</span>
+
+<span class="prompt">$</span> git status
+<span class="muted">On branch main
+nothing to commit, working tree clean</span></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Pengenalan -->
+    <section id="pengenalan" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="step-tag">01 / Pengenalan</span>
+          <h2>Apa itu Git?</h2>
+          <p>
+            <strong>Git</strong> adalah <em>Distributed Version Control System</em> (sistem pengontrol versi)
+            yang mencatat setiap perubahan pada file proyek dari waktu ke waktu. Dengan Git, kamu dapat melihat
+            riwayat perubahan, kembali ke versi sebelumnya, dan berkolaborasi tanpa saling menimpa pekerjaan.
+          </p>
+        </div>
+
+        <div class="card-grid two-col">
+          <article class="card">
+            <h3>Mengapa Memakai Git?</h3>
+            <ul class="clean-list">
+              <li>Menghindari file duplikat seperti <code>final_v2_revisi.zip</code>.</li>
+              <li>Melacak siapa yang mengubah baris kode tertentu dan kapan waktunya.</li>
+              <li>Aman bereksperimen dengan fitur baru melalui <strong>branch</strong>.</li>
+              <li>Memudahkan kerja tim secara paralel di satu proyek yang sama.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Git vs GitHub</h3>
+            <p>Banyak pemula mengira Git dan GitHub adalah hal yang sama, padahal keduanya berbeda:</p>
+            <ul class="clean-list">
+              <li><strong>Git</strong> adalah alat (<em>tool</em>) lokal di komputer kamu untuk mencatat versi kode.</li>
+              <li><strong>GitHub</strong> (juga GitLab / Bitbucket) adalah layanan cloud untuk menyimpan repository Git secara online dan berkolaborasi.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Instalasi & Konfigurasi -->
+    <section id="konfigurasi" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="step-tag">02 / Persiapan</span>
+          <h2>Cek Instalasi &amp; Konfigurasi Awal</h2>
+          <p>
+            Setelah menginstal Git dari situs resmi <code>git-scm.com</code>, lakukan pengecekan versi
+            dan atur identitas kamu agar setiap <em>commit</em> tercatat dengan benar.
+          </p>
+        </div>
+
+        <div class="card-grid two-col">
+          <article class="card">
+            <h3>1. Cek Versi Git</h3>
+            <p>Buka Terminal / Git Bash / PowerShell lalu jalankan:</p>
+            <pre class="code-block"><code>git --version</code></pre>
+            <p class="note">Jika muncul nomor versi (misalnya <code>git version 2.45.0</code>), berarti Git siap digunakan.</p>
+          </article>
+
+          <article class="card">
+            <h3>2. Atur Nama &amp; Email</h3>
+            <p>Identitas ini akan menempel di setiap commit yang kamu buat:</p>
+            <pre class="code-block"><code>git config --global user.name "Nama Kamu"
+git config --global user.email "email@contoh.com"
+git config --list</code></pre>
+            <p class="note">Flag <code>--global</code> berlaku untuk seluruh repository di komputer kamu.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Alur Kerja Git -->
+    <section id="alur-kerja" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="step-tag">03 / Konsep Inti</span>
+          <h2>Memahami 3 Area Utama di Git</h2>
+          <p>
+            Agar tidak bingung saat menjalankan perintah Git, pahami perpindahan file antar area berikut:
+          </p>
+        </div>
+
+        <div class="workflow-grid">
+          <article class="workflow-step">
+            <div class="workflow-number">1</div>
+            <h3>Working Directory</h3>
+            <p>Folder proyek tempat kamu mengedit, menambah, atau menghapus file secara langsung.</p>
+            <span class="workflow-cmd">Edit file di editor</span>
+          </article>
+
+          <div class="workflow-arrow" aria-hidden="true">→</div>
+
+          <article class="workflow-step">
+            <div class="workflow-number">2</div>
+            <h3>Staging Area</h3>
+            <p>Daftar tunggu berisi perubahan yang sudah dipilih untuk ikut disimpan pada commit berikutnya.</p>
+            <span class="workflow-cmd"><code>git add &lt;file&gt;</code></span>
+          </article>
+
+          <div class="workflow-arrow" aria-hidden="true">→</div>
+
+          <article class="workflow-step">
+            <div class="workflow-number">3</div>
+            <h3>Local Repository</h3>
+            <p>Riwayat permanen (<code>.git</code>) yang menyimpan snapshot proyek beserta pesan commit.</p>
+            <span class="workflow-cmd"><code>git commit -m "..."</code></span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Perintah Dasar -->
+    <section id="perintah-dasar" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="step-tag">04 / Praktik</span>
+          <h2>Perintah Dasar Sehari-hari</h2>
+          <p>Berikut perintah yang paling sering digunakan saat bekerja dengan Git secara lokal.</p>
+        </div>
+
+        <div class="card-grid two-col">
+          <article class="card">
+            <h3>Membuat / Mengambil Repository</h3>
+            <p>Inisialisasi folder baru menjadi repository Git atau menyalin repository yang sudah ada:</p>
+            <pre class="code-block"><code># Mulai repository baru di folder saat ini
+git init
+
+# Salin repository dari remote URL
+git clone https://github.com/user/repo.git</code></pre>
+          </article>
+
+          <article class="card">
+            <h3>Memeriksa Status &amp; Perubahan</h3>
+            <p>Selalu cek kondisi file sebelum melakukan staging atau commit:</p>
+            <pre class="code-block"><code># Melihat file yang berubah / belum di-stage
+git status
+
+# Melihat detail perubahan baris kode
+git diff</code></pre>
+          </article>
+
+          <article class="card">
+            <h3>Menyimpan Perubahan (Add &amp; Commit)</h3>
+            <p>Masukkan perubahan ke staging area lalu simpan sebagai titik riwayat baru:</p>
+            <pre class="code-block"><code># Tambahkan satu file tertentu
+git add index.html
+
+# Tambahkan semua perubahan di folder
+git add .
+
+# Simpan ke riwayat repository
+git commit -m "tambah halaman utama"</code></pre>
+          </article>
+
+          <article class="card">
+            <h3>Melihat Riwayat Commit</h3>
+            <p>Periksa daftar commit yang telah dibuat beserta hash ID-nya:</p>
+            <pre class="code-block"><code># Riwayat lengkap
+git log
+
+# Riwayat ringkas satu baris per commit
+git log --oneline</code></pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Branching & Merging -->
+    <section id="branching" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="step-tag">05 / Percabangan</span>
+          <h2>Branching &amp; Merging</h2>
+          <p>
+            <strong>Branch</strong> memungkinkan kamu mengerjakan fitur baru atau memperbaiki bug secara terpisah
+            tanpa mengganggu kode utama (biasanya bernama <code>main</code>).
+          </p>
+        </div>
+
+        <div class="branch-layout">
+          <article class="card">
+            <h3>Perintah Pengelolaan Branch</h3>
+            <pre class="code-block"><code># Melihat daftar branch yang ada
+git branch
+
+# Membuat branch baru dan langsung berpindah ke sana
+git switch -c fitur-login
+# (atau cara lama: git checkout -b fitur-login)
+
+# Kembali ke branch main
+git switch main
+
+# Menggabungkan branch fitur-login ke main
+git merge fitur-login
+
+# Menghapus branch yang sudah selesai digabung
+git branch -d fitur-login</code></pre>
+          </article>
+
+          <aside class="card tip-box">
+            <h3>Visualisasi Sederhana Branch</h3>
+            <pre class="diagram"><code>main:        ●───●───────────● (merge)
+                  \         /
+fitur-login:       ●───●───●</code></pre>
+            <p>
+              Saat muncul <strong>merge conflict</strong> (dua branch mengubah baris yang sama),
+              Git akan menandai file terkait. Pilih kode yang benar di editor, lalu jalankan
+              <code>git add .</code> dan <code>git commit</code> untuk menyelesaikannya.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Remote Repository -->
+    <section id="remote" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="step-tag">06 / Kolaborasi</span>
+          <h2>Menghubungkan ke Remote (GitHub)</h2>
+          <p>
+            Untuk mencadangkan kode ke cloud atau berkolaborasi dengan tim, hubungkan repository lokal
+            ke remote repository seperti GitHub.
+          </p>
+        </div>
+
+        <div class="card-grid three-col">
+          <article class="card">
+            <h3>1. Tambah Remote</h3>
+            <pre class="code-block"><code>git remote add origin https://github.com/user/repo.git
+git remote -v</code></pre>
+            <p><code>origin</code> adalah nama alias standar untuk alamat repository remote.</p>
+          </article>
+
+          <article class="card">
+            <h3>2. Push (Unggah)</h3>
+            <pre class="code-block"><code>git push -u origin main</code></pre>
+            <p>Mengirim commit lokal ke branch <code>main</code> di remote. Setelah pakai <code>-u</code>, selanjutnya cukup <code>git push</code>.</p>
+          </article>
+
+          <article class="card">
+            <h3>3. Pull (Ambil Update)</h3>
+            <pre class="code-block"><code>git pull origin main</code></pre>
+            <p>Mengambil perubahan terbaru dari remote dan langsung menggabungkannya ke branch lokal.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Cheat Sheet -->
+    <section id="cheatsheet" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="step-tag">07 / Ringkasan</span>
+          <h2>Cheat Sheet Perintah Git</h2>
+          <p>Referensi cepat perintah dasar Git yang dapat kamu simpan saat latihan.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Perintah</th>
+                <th>Fungsi</th>
+                <th>Kategori</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>git init</code></td>
+                <td>Membuat repository Git baru di folder aktif</td>
+                <td>Inisialisasi</td>
+              </tr>
+              <tr>
+                <td><code>git clone &lt;url&gt;</code></td>
+                <td>Menyalin repository dari server remote ke komputer lokal</td>
+                <td>Inisialisasi</td>
+              </tr>
+              <tr>
+                <td><code>git status</code></td>
+                <td>Melihat status file (modified, staged, untracked)</td>
+                <td>Pemeriksaan</td>
+              </tr>
+              <tr>
+                <td><code>git add .</code></td>
+                <td>Memasukkan seluruh perubahan ke staging area</td>
+                <td>Snapshot</td>
+              </tr>
+              <tr>
+                <td><code>git commit -m "pesan"</code></td>
+                <td>Menyimpan perubahan di staging area ke riwayat commit</td>
+                <td>Snapshot</td>
+              </tr>
+              <tr>
+                <td><code>git log --oneline</code></td>
+                <td>Menampilkan daftar riwayat commit secara ringkas</td>
+                <td>Pemeriksaan</td>
+              </tr>
+              <tr>
+                <td><code>git switch -c &lt;nama&gt;</code></td>
+                <td>Membuat branch baru sekaligus berpindah ke branch tersebut</td>
+                <td>Branching</td>
+              </tr>
+              <tr>
+                <td><code>git merge &lt;branch&gt;</code></td>
+                <td>Menggabungkan riwayat branch lain ke branch aktif</td>
+                <td>Branching</td>
+              </tr>
+              <tr>
+                <td><code>git push</code></td>
+                <td>Mengirim commit lokal ke remote repository</td>
+                <td>Remote</td>
+              </tr>
+              <tr>
+                <td><code>git pull</code></td>
+                <td>Mengambil dan menggabungkan perubahan terbaru dari remote</td>
+                <td>Remote</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>BelajarGit</strong> — Website statis sederhana menggunakan HTML &amp; CSS.</p>
+      <a href="#beranda">Kembali ke atas ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
